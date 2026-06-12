@@ -1,0 +1,154 @@
+######################################################################
+# CLOUD RESOURCE ALLOCATION MDP -- ALGORITHM COMPARISON
+######################################################################
+
+Number of states  : 18
+Number of actions : 2  (assign incoming task to Node 0 or Node 1)
+Discount factor   : 0.95
+
+======================================================================
+1. VALUE ITERATION
+======================================================================
+[Value Iteration] Converged after 298 iterations (delta=9.80e-07)
+
+======================================================================
+2. POLICY ITERATION
+======================================================================
+[Policy Iteration] Converged after 5 iterations (policy stable)
+
+======================================================================
+3. Q-LEARNING (epsilon-greedy)
+======================================================================
+[Q-Learning] Episode 2000/20000 | epsilon=0.881 | avg reward (last batch)=-238.10
+[Q-Learning] Episode 4000/20000 | epsilon=0.763 | avg reward (last batch)=-233.34
+[Q-Learning] Episode 6000/20000 | epsilon=0.644 | avg reward (last batch)=-228.04
+[Q-Learning] Episode 8000/20000 | epsilon=0.525 | avg reward (last batch)=-223.27
+[Q-Learning] Episode 10000/20000 | epsilon=0.406 | avg reward (last batch)=-219.04
+[Q-Learning] Episode 12000/20000 | epsilon=0.288 | avg reward (last batch)=-212.32
+[Q-Learning] Episode 14000/20000 | epsilon=0.169 | avg reward (last batch)=-208.00
+[Q-Learning] Episode 16000/20000 | epsilon=0.050 | avg reward (last batch)=-205.22
+[Q-Learning] Episode 18000/20000 | epsilon=0.050 | avg reward (last batch)=-202.42
+[Q-Learning] Episode 20000/20000 | epsilon=0.050 | avg reward (last batch)=-200.61
+
+======================================================================
+4. SARSA (epsilon-greedy)
+======================================================================
+[SARSA]      Episode 2000/20000 | epsilon=0.881 | avg reward (last batch)=-238.57
+[SARSA]      Episode 4000/20000 | epsilon=0.763 | avg reward (last batch)=-233.24
+[SARSA]      Episode 6000/20000 | epsilon=0.644 | avg reward (last batch)=-227.83
+[SARSA]      Episode 8000/20000 | epsilon=0.525 | avg reward (last batch)=-221.88
+[SARSA]      Episode 10000/20000 | epsilon=0.406 | avg reward (last batch)=-217.50
+[SARSA]      Episode 12000/20000 | epsilon=0.288 | avg reward (last batch)=-213.16
+[SARSA]      Episode 14000/20000 | epsilon=0.169 | avg reward (last batch)=-209.77
+[SARSA]      Episode 16000/20000 | epsilon=0.050 | avg reward (last batch)=-204.58
+[SARSA]      Episode 18000/20000 | epsilon=0.050 | avg reward (last batch)=-202.69
+[SARSA]      Episode 20000/20000 | epsilon=0.050 | avg reward (last batch)=-202.15
+
+======================================================================
+POLICY COMPARISON (action chosen per state)
+======================================================================
+State         VI            PI            Q-Learning    SARSA         
+----------------------------------------------------------------------
+(0, 0, 0)     0             0             1             1             
+(0, 0, 1)     0             0             0             0             
+(0, 1, 0)     0             0             0             0             
+(0, 1, 1)     0             0             0             0             
+(0, 2, 0)     0             0             0             0             
+(0, 2, 1)     1             1             0             1             
+(1, 0, 0)     1             1             1             1             
+(1, 0, 1)     1             1             1             1             
+(1, 1, 0)     0             0             1             0             
+(1, 1, 1)     0             0             0             0             
+(1, 2, 0)     0             0             0             0             
+(1, 2, 1)     1             1             1             1             
+(2, 0, 0)     1             1             1             1             
+(2, 0, 1)     0             0             1             1             
+(2, 1, 0)     1             1             1             1             
+(2, 1, 1)     0             0             0             0             
+(2, 2, 0)     0             0             0             1             
+(2, 2, 1)     0             0             0             1             
+
+Pairwise agreement (fraction of states where actions match):
+  VI           vs PI          : 100.0%
+  VI           vs Q-Learning  : 77.8%
+  VI           vs SARSA       : 77.8%
+  PI           vs Q-Learning  : 77.8%
+  PI           vs SARSA       : 77.8%
+  Q-Learning   vs SARSA       : 77.8%
+
+======================================================================
+VALUE FUNCTION COMPARISON  V(s)
+======================================================================
+State         VI            PI            Q-Learning    SARSA         
+----------------------------------------------------------------------
+(0, 0, 0)      -70.37        -70.37        -71.01        -72.42       
+(0, 0, 1)      -74.42        -74.42        -74.45        -74.87       
+(0, 1, 0)      -72.62        -72.62        -74.38        -74.30       
+(0, 1, 1)      -77.16        -77.16        -79.09        -79.36       
+(0, 2, 0)      -76.16        -76.16        -78.29        -77.99       
+(0, 2, 1)      -81.42        -81.42        -81.65        -82.58       
+(1, 0, 0)      -72.62        -72.62        -72.46        -73.26       
+(1, 0, 1)      -77.16        -77.16        -79.34        -78.98       
+(1, 1, 0)      -77.16        -77.16        -77.72        -79.10       
+(1, 1, 1)      -83.16        -83.16        -84.59        -84.54       
+(1, 2, 0)      -81.67        -81.67        -83.11        -82.77       
+(1, 2, 1)      -84.16        -84.16        -83.94        -85.71       
+(2, 0, 0)      -76.16        -76.16        -78.29        -77.44       
+(2, 0, 1)      -81.42        -81.42        -81.49        -83.14       
+(2, 1, 0)      -81.67        -81.67        -83.21        -83.02       
+(2, 1, 1)      -84.16        -84.16        -85.28        -84.96       
+(2, 2, 0)      -87.67        -87.67        -88.76        -89.00       
+(2, 2, 1)      -88.67        -88.67        -87.67        -88.76       
+
+======================================================================
+EVALUATION ON COMMON TEST SET (1000 episodes, same env seed)
+======================================================================
+
+--- VI ---
+  Avg total reward / episode : -200.369
+  Avg reward / step           : -4.007
+  Overload rate               : 34.11%
+  Avg max(load0,load1)        : 1.584
+  Avg load imbalance |L0-L1|  : 0.768
+
+--- PI ---
+  Avg total reward / episode : -200.369
+  Avg reward / step           : -4.007
+  Overload rate               : 34.11%
+  Avg max(load0,load1)        : 1.584
+  Avg load imbalance |L0-L1|  : 0.768
+
+--- Q-Learning ---
+  Avg total reward / episode : -201.873
+  Avg reward / step           : -4.037
+  Overload rate               : 34.23%
+  Avg max(load0,load1)        : 1.628
+  Avg load imbalance |L0-L1|  : 0.714
+
+--- SARSA ---
+  Avg total reward / episode : -201.606
+  Avg reward / step           : -4.032
+  Overload rate               : 34.20%
+  Avg max(load0,load1)        : 1.618
+  Avg load imbalance |L0-L1|  : 0.722
+
+--- Baselines for context ---
+
+--- Always-Node0 ---
+  Avg total reward / episode : -323.376
+  Avg reward / step           : -6.468
+  Overload rate               : 71.60%
+  Avg max(load0,load1)        : 1.601
+  Avg load imbalance |L0-L1|  : 1.550
+
+--- Always-Node1 ---
+  Avg total reward / episode : -322.152
+  Avg reward / step           : -6.443
+  Overload rate               : 71.20%
+  Avg max(load0,load1)        : 1.598
+  Avg load imbalance |L0-L1|  : 1.543
+
+Done. Plots saved to:
+  - convergence_vi_pi.png
+  - learning_curves_ql_sarsa.png
+  - performance_comparison.png
