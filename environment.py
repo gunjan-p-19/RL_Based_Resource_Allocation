@@ -1,27 +1,26 @@
 """
-environment.py
-================
-Defines the MDP for a simplified cloud resource allocation problem.
+
+Defining the MDP for a simplified cloud resource allocation problem.
 
 STATE  = (load1, load2, task_size)
-  - load1, load2  : load level of Node 1 / Node 2  -> {0, 1, 2}  (Low, Medium, High)
-  - task_size     : size of the task waiting to be scheduled -> {0, 1} (Small, Large)
+ load1, load2  : load level of Node 1 / Node 2  -> [0, 1, 2] (Low, Medium, High)
+ task_size     : size of the task waiting to be scheduled -> [0, 1] (Small, Large)
 
-ACTION = which node receives the incoming task -> {0, 1}  (Node 1, Node 2)
+ACTION = which node receives the incoming task -> [0, 1] (Node 1, Node 2)
 
 TRANSITION DYNAMICS:
   1. The incoming task is assigned to the chosen node.
-        - Small task  -> load increases by 1
-        - Large task  -> load increases by 2
-     If this pushes the load above 2 (max level), it's an OVERLOAD event:
-        - The load is capped at 2 (the node can't literally exceed capacity)
-        - A large penalty is given
-  2. Independently, EACH node's load may decrease by 1 with probability 0.4
+         Small task  -> load increases by 1
+         Large task  -> load increases by 2
+     If this pushes the load above 2, it's an OVERLOAD event:
+         The load is capped at 2 (the node can't exceed capacity)
+         A large penalty is given
+  2. Independently, each node's load may decrease by 1 with probability 0.4
      (representing a running task finishing and freeing resources).
      Load cannot go below 0.
   3. A new task arrives:
-        - Small (size 0) with probability 0.7
-        - Large (size 1) with probability 0.3
+         Small (size 0) with probability 0.7
+         Large (size 1) with probability 0.3
 
 REWARD:
   reward = -load_level(chosen node AFTER step-1 assignment, BEFORE capping)
@@ -29,22 +28,21 @@ REWARD:
       reward -= 5   (big penalty, in addition to the load penalty above)
 
   This rewards the agent for keeping the chosen node's load low and
-  heavily penalizes choices that overload a node.
+  heavily penalizes choices that overloads a node.
 
-This module provides:
-  - State enumeration / encoding utilities
-  - A full transition model  P(s'|s,a) and R(s,a)  (for Value Iteration / Policy Iteration)
-  - A step() simulator function (for Q-Learning / SARSA)
+This part has:
+  i. State enumeration / encoding utilities
+  ii. A full transition model  P(s'|s,a) and R(s,a)  (for Value Iteration / Policy Iteration)
+  iii. A step() simulator function (for Q-Learning / SARSA)
 """
 
 import itertools
 import numpy as np
 
-# ----------------------------------------------------------------------
+
 # Basic definitions
-# ----------------------------------------------------------------------
-LOAD_LEVELS = [0, 1, 2]      # Low, Medium, High  (2 = max capacity)
-TASK_SIZES = [0, 1]          # 0 = Small (adds 1), 1 = Large (adds 2)
+LOAD_LEVELS = [0, 1, 2]      # low, medium, high  (2 = max capacity)
+TASK_SIZES = [0, 1]          # 0 = Small , 1 = Large 
 TASK_SIZE_INCREMENT = {0: 1, 1: 2}
 
 N_NODES = 2
@@ -58,9 +56,8 @@ OVERLOAD_PENALTY = 5.0
 MAX_LOAD = 2                 # capacity ceiling
 
 
-# ----------------------------------------------------------------------
 # State space enumeration
-# ----------------------------------------------------------------------
+
 # All states are tuples (load0, load1, task_size)
 ALL_STATES = list(itertools.product(LOAD_LEVELS, LOAD_LEVELS, TASK_SIZES))
 N_STATES = len(ALL_STATES)  # 3 * 3 * 2 = 18
@@ -79,9 +76,9 @@ def index_to_state(idx):
     return IDX_TO_STATE[idx]
 
 
-# ----------------------------------------------------------------------
+
 # Reward function
-# ----------------------------------------------------------------------
+
 def compute_reward(loads, action, task_size):
     """
     Compute the reward for assigning the incoming task (of size `task_size`)
@@ -107,11 +104,9 @@ def compute_reward(loads, action, task_size):
 
     return reward, capped_new_load, overloaded
 
-
-# ----------------------------------------------------------------------
 # Full transition model:  P(s'|s,a) and R(s,a)
 #   Needed for Value Iteration & Policy Iteration (model-based methods)
-# ----------------------------------------------------------------------
+
 def get_transitions(state, action):
     """
     Given a state (load0, load1, task_size) and an action (0 or 1),
@@ -161,11 +156,11 @@ def get_transitions(state, action):
     return transitions
 
 
-# ----------------------------------------------------------------------
+
 # Simulator step function
 #   Needed for Q-Learning & SARSA (model-free methods) -- samples ONE
 #   outcome rather than returning the full distribution.
-# ----------------------------------------------------------------------
+
 def step(state, action, rng=None):
     """
     Simulate one environment step.
@@ -213,9 +208,7 @@ def random_initial_state(rng=None):
     return (load0, load1, task)
 
 
-# ----------------------------------------------------------------------
-# Sanity check / quick self-test when run directly
-# ----------------------------------------------------------------------
+# quick self-test when run directly
 if __name__ == "__main__":
     print(f"Number of states: {N_STATES}")
     print(f"Number of actions: {N_ACTIONS}")

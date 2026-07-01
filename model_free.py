@@ -1,6 +1,6 @@
 """
-model_free.py
-================
+
+
 Implements Q-Learning and SARSA for the cloud resource allocation MDP
 defined in environment.py.
 
@@ -17,9 +17,8 @@ from environment import (
 )
 
 
-# ----------------------------------------------------------------------
 # Epsilon-greedy action selection
-# ----------------------------------------------------------------------
+
 def epsilon_greedy_action(Q, s_idx, epsilon, rng):
     """
     With probability `epsilon`, pick a uniformly random action (EXPLORE).
@@ -35,9 +34,8 @@ def epsilon_greedy_action(Q, s_idx, epsilon, rng):
         return int(rng.choice(best_actions))
 
 
-# ----------------------------------------------------------------------
 # Epsilon decay schedule
-# ----------------------------------------------------------------------
+
 def get_epsilon(episode, n_episodes, eps_start=1.0, eps_end=0.05, decay_fraction=0.8):
     """
     Linearly decay epsilon from eps_start to eps_end over the first
@@ -53,9 +51,8 @@ def get_epsilon(episode, n_episodes, eps_start=1.0, eps_end=0.05, decay_fraction
     return eps_start + frac * (eps_end - eps_start)
 
 
-# ----------------------------------------------------------------------
 # Q-LEARNING (off-policy)
-# ----------------------------------------------------------------------
+
 def q_learning(n_episodes=20000, episode_length=50, alpha=0.1, gamma=0.95,
                eps_start=1.0, eps_end=0.05, decay_fraction=0.8,
                seed=0, verbose=True):
@@ -112,9 +109,9 @@ def q_learning(n_episodes=20000, episode_length=50, alpha=0.1, gamma=0.95,
     return Q, reward_history
 
 
-# ----------------------------------------------------------------------
+
 # SARSA (on-policy)
-# ----------------------------------------------------------------------
+
 def sarsa(n_episodes=20000, episode_length=50, alpha=0.1, gamma=0.95,
           eps_start=1.0, eps_end=0.05, decay_fraction=0.8,
           seed=0, verbose=True):
@@ -175,9 +172,9 @@ def sarsa(n_episodes=20000, episode_length=50, alpha=0.1, gamma=0.95,
     return Q, reward_history
 
 
-# ----------------------------------------------------------------------
+
 # Utility: extract a greedy policy from a Q-table
-# ----------------------------------------------------------------------
+
 def policy_from_Q(Q):
     """Return the greedy policy (argmax action per state) from a Q-table."""
     return np.argmax(Q, axis=1)
@@ -188,9 +185,9 @@ def values_from_Q(Q):
     return np.max(Q, axis=1)
 
 
-# ----------------------------------------------------------------------
+
 # Quick self-test when run directly
-# ----------------------------------------------------------------------
+
 if __name__ == "__main__":
     print("=" * 60)
     print("Q-LEARNING")

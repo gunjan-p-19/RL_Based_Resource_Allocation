@@ -1,24 +1,22 @@
-######################################################################
+
 # CLOUD RESOURCE ALLOCATION MDP -- ALGORITHM COMPARISON
-######################################################################
+
 
 Number of states  : 18
 Number of actions : 2  (assign incoming task to Node 0 or Node 1)
 Discount factor   : 0.95
 
-======================================================================
 1. VALUE ITERATION
-======================================================================
+
 [Value Iteration] Converged after 298 iterations (delta=9.80e-07)
 
-======================================================================
+
 2. POLICY ITERATION
-======================================================================
+
 [Policy Iteration] Converged after 5 iterations (policy stable)
 
-======================================================================
 3. Q-LEARNING (epsilon-greedy)
-======================================================================
+
 [Q-Learning] Episode 2000/20000 | epsilon=0.881 | avg reward (last batch)=-238.10
 [Q-Learning] Episode 4000/20000 | epsilon=0.763 | avg reward (last batch)=-233.34
 [Q-Learning] Episode 6000/20000 | epsilon=0.644 | avg reward (last batch)=-228.04
@@ -30,9 +28,9 @@ Discount factor   : 0.95
 [Q-Learning] Episode 18000/20000 | epsilon=0.050 | avg reward (last batch)=-202.42
 [Q-Learning] Episode 20000/20000 | epsilon=0.050 | avg reward (last batch)=-200.61
 
-======================================================================
+
 4. SARSA (epsilon-greedy)
-======================================================================
+
 [SARSA]      Episode 2000/20000 | epsilon=0.881 | avg reward (last batch)=-238.57
 [SARSA]      Episode 4000/20000 | epsilon=0.763 | avg reward (last batch)=-233.24
 [SARSA]      Episode 6000/20000 | epsilon=0.644 | avg reward (last batch)=-227.83
@@ -44,9 +42,9 @@ Discount factor   : 0.95
 [SARSA]      Episode 18000/20000 | epsilon=0.050 | avg reward (last batch)=-202.69
 [SARSA]      Episode 20000/20000 | epsilon=0.050 | avg reward (last batch)=-202.15
 
-======================================================================
+
 POLICY COMPARISON (action chosen per state)
-======================================================================
+
 State         VI            PI            Q-Learning    SARSA         
 ----------------------------------------------------------------------
 (0, 0, 0)     0             0             1             1             
@@ -76,9 +74,8 @@ Pairwise agreement (fraction of states where actions match):
   PI           vs SARSA       : 77.8%
   Q-Learning   vs SARSA       : 77.8%
 
-======================================================================
 VALUE FUNCTION COMPARISON  V(s)
-======================================================================
+
 State         VI            PI            Q-Learning    SARSA         
 ----------------------------------------------------------------------
 (0, 0, 0)      -70.37        -70.37        -71.01        -72.42       
@@ -100,9 +97,9 @@ State         VI            PI            Q-Learning    SARSA
 (2, 2, 0)      -87.67        -87.67        -88.76        -89.00       
 (2, 2, 1)      -88.67        -88.67        -87.67        -88.76       
 
-======================================================================
+
 EVALUATION ON COMMON TEST SET (1000 episodes, same env seed)
-======================================================================
+
 
 --- VI ---
   Avg total reward / episode : -200.369

@@ -1,6 +1,6 @@
 """
-main.py
-================
+
+
 Runs all four algorithms on the cloud resource allocation MDP:
     1. Value Iteration   (model-based)
     2. Policy Iteration  (model-based)
@@ -8,15 +8,15 @@ Runs all four algorithms on the cloud resource allocation MDP:
     4. SARSA             (model-free, on-policy, epsilon-greedy)
 
 Then:
-    - Prints the learned policy for each algorithm side-by-side
-    - Evaluates all policies on a common test set (fair comparison)
-    - Plots convergence curves (VI/PI) and learning curves (Q/SARSA)
-    - Plots a bar chart comparing final performance
+     Prints the learned policy for each algorithm side-by-side
+     Evaluates all policies on a common test set (fair comparison)
+     Plots convergence curves (VI/PI) and learning curves (Q/SARSA)
+     Plots a bar chart comparing final performance
 """
 
 import numpy as np
 import matplotlib
-matplotlib.use("Agg")  # no display needed, just save to file
+matplotlib.use("Agg") 
 import matplotlib.pyplot as plt
 
 from environment import N_STATES, index_to_state
@@ -38,25 +38,23 @@ def main():
     print(f"Number of actions : 2  (assign incoming task to Node 0 or Node 1)")
     print(f"Discount factor   : {GAMMA}")
 
-    # ------------------------------------------------------------
     # 1. VALUE ITERATION
-    # ------------------------------------------------------------
+
     print("\n" + "=" * 70)
     print("1. VALUE ITERATION")
     print("=" * 70)
     V_vi, policy_vi, hist_vi = value_iteration(gamma=GAMMA)
 
-    # ------------------------------------------------------------
     # 2. POLICY ITERATION
-    # ------------------------------------------------------------
+
     print("\n" + "=" * 70)
     print("2. POLICY ITERATION")
     print("=" * 70)
     V_pi, policy_pi, hist_pi = policy_iteration(gamma=GAMMA)
 
-    # ------------------------------------------------------------
+
     # 3. Q-LEARNING
-    # ------------------------------------------------------------
+
     print("\n" + "=" * 70)
     print("3. Q-LEARNING (epsilon-greedy)")
     print("=" * 70)
@@ -65,9 +63,8 @@ def main():
     policy_ql = policy_from_Q(Q_ql)
     V_ql = values_from_Q(Q_ql)
 
-    # ------------------------------------------------------------
     # 4. SARSA
-    # ------------------------------------------------------------
+ 
     print("\n" + "=" * 70)
     print("4. SARSA (epsilon-greedy)")
     print("=" * 70)
@@ -76,9 +73,9 @@ def main():
     policy_sarsa = policy_from_Q(Q_sarsa)
     V_sarsa = values_from_Q(Q_sarsa)
 
-    # ------------------------------------------------------------
+
     # SIDE-BY-SIDE POLICY TABLE
-    # ------------------------------------------------------------
+ 
     print("\n" + "=" * 70)
     print("POLICY COMPARISON (action chosen per state)")
     print("=" * 70)
@@ -99,9 +96,9 @@ def main():
             agree = np.mean(policy_dict[n1] == policy_dict[n2])
             print(f"  {n1:12s} vs {n2:12s}: {agree * 100:.1f}%")
 
-    # ------------------------------------------------------------
+  
     # SIDE-BY-SIDE VALUE TABLE
-    # ------------------------------------------------------------
+
     print("\n" + "=" * 70)
     print("VALUE FUNCTION COMPARISON  V(s)")
     print("=" * 70)
@@ -116,9 +113,8 @@ def main():
             row += f"{value_dict[n][s_idx]:7.2f}".ljust(14)
         print(row)
 
-    # ------------------------------------------------------------
     # EVALUATE ALL POLICIES ON A COMMON TEST SET
-    # ------------------------------------------------------------
+ 
     print("\n" + "=" * 70)
     print("EVALUATION ON COMMON TEST SET (1000 episodes, same env seed)")
     print("=" * 70)
@@ -136,9 +132,9 @@ def main():
         {"Always-Node1": always_node1}, n_episodes=1000,
         episode_length=EPISODE_LENGTH, seed=123)["Always-Node1"]
 
-    # ------------------------------------------------------------
+ 
     # PLOTS
-    # ------------------------------------------------------------
+
     make_plots(hist_vi, hist_pi, hist_ql, hist_sarsa, results)
 
     print("\nDone. Plots saved to:")
@@ -169,7 +165,7 @@ def make_plots(hist_vi, hist_pi, hist_ql, hist_sarsa, results):
     plt.savefig("convergence_vi_pi.png", dpi=120)
     plt.close()
 
-    # --- Plot 2: Q-Learning / SARSA learning curves ---
+    # Plot 2: Q-Learning / SARSA learning curves
     fig, ax = plt.subplots(figsize=(9, 5))
 
     window = 200

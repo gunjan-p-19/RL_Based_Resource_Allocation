@@ -1,6 +1,6 @@
 """
-model_based.py
-================
+
+
 Implements Value Iteration (VI) and Policy Iteration (PI) for the
 cloud resource allocation MDP defined in environment.py.
 
@@ -25,26 +25,32 @@ def value_iteration(gamma=0.95, theta=1e-6, max_iterations=10000, verbose=True):
     until the maximum change across all states (delta) falls below theta.
 
     Returns:
-        V (np.array of shape [N_STATES])      -- optimal value function
-        policy (np.array of shape [N_STATES]) -- optimal action per state
-        history (list of float)               -- delta per iteration (for plotting convergence)
+        V (np.array of size [N_STATES])      - optimal value function
+        policy (np.array of size [N_STATES]) - optimal action per state
+        history (list of float)               - delta per iteration (for convergence)
     """
     V = np.zeros(N_STATES)
     history = []
 
     for it in range(max_iterations):
+
         delta = 0.0
         new_V = np.copy(V)
 
         for s_idx in range(N_STATES):
+
             state = index_to_state(s_idx)
 
             action_values = np.zeros(N_ACTIONS)
+
             for a in range(N_ACTIONS):
+
                 transitions = get_transitions(state, a)
+
                 q = 0.0
                 for prob, next_state, reward in transitions:
                     ns_idx = state_to_index(next_state)
+
                     q += prob * (reward + gamma * V[ns_idx])
                 action_values[a] = q
 
@@ -55,12 +61,15 @@ def value_iteration(gamma=0.95, theta=1e-6, max_iterations=10000, verbose=True):
         history.append(delta)
 
         if delta < theta:
+
             if verbose:
+
                 print(f"[Value Iteration] Converged after {it + 1} iterations "
                       f"(delta={delta:.2e})")
             break
     else:
         if verbose:
+
             print(f"[Value Iteration] Reached max_iterations={max_iterations} "
                   f"without full convergence (delta={delta:.2e})")
 
@@ -132,25 +141,25 @@ def policy_iteration(gamma=0.95, theta=1e-6, max_iterations=1000, verbose=True):
     Policy Iteration.
 
     Alternates between:
-      1. Policy Evaluation -- compute V^pi for the current policy
-      2. Policy Improvement -- update policy greedily w.r.t. V^pi
+      1. Policy Evaluation - compute V^pi for the current policy
+      2. Policy Improvement - update policy greedily w.r.t. V^pi
 
     Stops when the policy no longer changes.
 
     Returns:
-        V (np.array of shape [N_STATES])      -- value function of final policy
-        policy (np.array of shape [N_STATES]) -- optimal action per state
-        history (list of int)                 -- number of states changed per iteration
+        V (np.array of shape [N_STATES])      - value function of final policy
+        policy (np.array of shape [N_STATES]) - optimal action per state
+        history (list of int)                 - number of states changed per iteration
     """
     # Start with an arbitrary policy (always choose action 0)
     policy = np.zeros(N_STATES, dtype=int)
     history = []
 
     for it in range(max_iterations):
-        # --- Policy Evaluation ---
+        # Policy Evaluation
         V = policy_evaluation(policy, gamma=gamma, theta=theta)
 
-        # --- Policy Improvement ---
+        # Policy Improvement 
         new_policy = np.zeros(N_STATES, dtype=int)
         for s_idx in range(N_STATES):
             state = index_to_state(s_idx)
@@ -186,9 +195,8 @@ def policy_iteration(gamma=0.95, theta=1e-6, max_iterations=1000, verbose=True):
     return V, policy, history
 
 
-# ----------------------------------------------------------------------
 # Quick self-test when run directly
-# ----------------------------------------------------------------------
+
 if __name__ == "__main__":
     print("=" * 60)
     print("VALUE ITERATION")
@@ -207,6 +215,7 @@ if __name__ == "__main__":
 
     print("\nState -> Value -> Optimal Action")
     for s_idx in range(N_STATES):
+
         s = index_to_state(s_idx)
         print(f"  {s}  ->  V={V_pi[s_idx]:7.3f}  ->  action={policy_pi[s_idx]}")
 
@@ -218,10 +227,12 @@ if __name__ == "__main__":
     values_close = np.allclose(V_vi, V_pi, atol=1e-3)
     print(f"Policies match: {policies_match}")
     print(f"Values match (within 1e-3): {values_close}")
+
     if not policies_match:
-        diff_states = np.where(policy_vi != policy_pi)[0]
-        print("States where policies differ:")
-        for s_idx in diff_states:
+         
+         diff_states = np.where(policy_vi != policy_pi)[0]
+         print("States where policies differ:")
+         for s_idx in diff_states:
             s = index_to_state(s_idx)
             print(f"  {s}: VI={policy_vi[s_idx]}, PI={policy_pi[s_idx]}, "
                   f"V_vi={V_vi[s_idx]:.4f}, V_pi={V_pi[s_idx]:.4f}")

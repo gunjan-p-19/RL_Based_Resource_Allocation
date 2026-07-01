@@ -1,6 +1,6 @@
 """
-evaluate.py
-================
+
+
 Provides a common evaluation harness: given a policy (a function/array
 mapping state-index -> action), run it on a fixed set of test episodes
 and report performance metrics.
@@ -24,11 +24,11 @@ def run_policy(policy, n_episodes=1000, episode_length=50, seed=123):
     (fair comparison).
 
     Returns a dict of metrics:
-        - avg_total_reward       : average total reward per episode
-        - avg_step_reward        : average reward per step
-        - overload_rate          : fraction of steps that caused an overload
-        - avg_max_load           : average of max(load0, load1) per step
-        - avg_load_imbalance     : average |load0 - load1| per step
+        avg_total_reward       : average total reward per episode
+        avg_step_reward        : average reward per step
+         overload_rate          : fraction of steps that caused an overload
+        avg_max_load           : average of max(load0, load1) per step
+        avg_load_imbalance     : average |load0 - load1| per step
     """
     rng = np.random.default_rng(seed)
 
@@ -39,8 +39,7 @@ def run_policy(policy, n_episodes=1000, episode_length=50, seed=123):
     load_imbalances = []
 
     for ep in range(n_episodes):
-        # Same initial-state sampling logic as training, but using a
-        # seed shared across all policies being compared.
+        
         load0 = int(rng.integers(0, 3))
         load1 = int(rng.integers(0, 3))
         task = 1 if rng.random() < 0.3 else 0
@@ -127,7 +126,7 @@ def policies_agreement_table(policy_dict):
 
 
 if __name__ == "__main__":
-    # Minimal smoke test using a trivial "always pick node 0" policy
+    # test using a trivial (always pick node 0) policy
     trivial_policy = np.zeros(N_STATES, dtype=int)
     metrics = run_policy(trivial_policy, n_episodes=200, episode_length=50)
     print_metrics("Always-Node-0 (baseline)", metrics)
